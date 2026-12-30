@@ -1,0 +1,26 @@
+# Runtime / build artifacts
+*.zip
+*.log
+node_modules/
+
+# Not part of the ChatGPT-only release
+/qoder-wallpaper-engine/*
+!/qoder-wallpaper-engine/vendor/
+
+/qoder-host/*
+!/qoder-host/host-server.mjs
+!/qoder-host/frame.html
+!/qoder-host/frame.css
+!/qoder-host/frame.js
+!/qoder-host/panel.html
+!/qoder-host/panel.css
+!/qoder-host/panel.js
+
+/dev/*
+!/dev/chatgpt-cdp.mjs
+!/dev/chatgpt-shot.mjs
+!/dev/chatgpt-bypass-test.mjs
+!/dev/chatgpt-diag.js
+!/dev/chatgpt-tree.js
+!/dev/chatgpt-probe-*.js
+!/dev/inspect-chatgpt-links.ps1

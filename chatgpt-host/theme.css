@@ -1,0 +1,363 @@
+/* ChatGPT (Codex desktop) wallpaper theme — layered frosted glass over the wallpaper iframe.
+   Active only while <html data-chatgpt-wp="on">; removing the attribute restores stock ChatGPT.
+   :not(#cwp-never) raises specificity above ChatGPT's own rules without matching anything. */
+
+html {
+  --chatgpt-wp-surface-rgb: 255, 255, 255;
+  --chatgpt-wp-panel: 0.72;
+  --chatgpt-wp-blur: 0px;
+  --chatgpt-wp-dim: 0.12;
+  --chatgpt-wp-brightness: 0.92;
+  --chatgpt-wp-saturate: 1.08;
+}
+html[data-theme*="dark"][data-chatgpt-wp="on"],
+html.dark[data-chatgpt-wp="on"],
+html[data-theme*="dark"] {
+  --chatgpt-wp-surface-rgb: 20, 24, 22;
+}
+/* Derived layer opacities. Main canvas stays fully transparent; sidebar, cards/bubbles,
+   chips/code blocks, composer and controls get frosted glass. `panel` scales them. */
+html[data-chatgpt-wp="on"] {
+  --chatgpt-wp-input: calc(var(--chatgpt-wp-panel) * 0.45);
+  --chatgpt-wp-sidebar: calc(var(--chatgpt-wp-panel) * 0.42);
+  --chatgpt-wp-glass: calc(var(--chatgpt-wp-panel) * 0.36);
+  --chatgpt-wp-glass-strong: calc(var(--chatgpt-wp-panel) * 0.5);
+  --chatgpt-wp-card: calc(var(--chatgpt-wp-panel) * 0.34);
+  --chatgpt-wp-chip: calc(var(--chatgpt-wp-panel) * 0.18);
+  --chatgpt-wp-card-blur: 16px;
+  --chatgpt-wp-chip-blur: 10px;
+}
+html[data-theme*="dark"][data-chatgpt-wp="on"],
+html.dark[data-chatgpt-wp="on"] {
+  --chatgpt-wp-glass: calc(var(--chatgpt-wp-panel) * 0.5);
+  --chatgpt-wp-glass-strong: calc(var(--chatgpt-wp-panel) * 0.68);
+  --chatgpt-wp-input: calc(var(--chatgpt-wp-panel) * 0.6);
+  --chatgpt-wp-sidebar: calc(var(--chatgpt-wp-panel) * 0.55);
+  --chatgpt-wp-card: calc(var(--chatgpt-wp-panel) * 0.46);
+  --chatgpt-wp-chip: calc(var(--chatgpt-wp-panel) * 0.28);
+}
+
+/* ---------------- background layers ---------------- */
+
+#chatgpt-wp-bg,
+#chatgpt-wp-scrim {
+  display: none;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) #chatgpt-wp-bg {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0e1211;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) #chatgpt-wp-bg iframe {
+  position: absolute;
+  left: -3%;
+  top: -3%;
+  width: 106%;
+  height: 106%;
+  border: 0;
+  display: block;
+  background: transparent;
+  pointer-events: none;
+  filter: blur(var(--chatgpt-wp-blur, 0px)) brightness(var(--chatgpt-wp-brightness, 0.92)) saturate(var(--chatgpt-wp-saturate, 1.08));
+  transform: translateZ(0);
+  will-change: filter;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) #chatgpt-wp-scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, var(--chatgpt-wp-dim, 0.12));
+}
+
+/* ---------------- document roots & window shell ---------------- */
+
+html[data-chatgpt-wp="on"]:not(#cwp-never),
+html[data-chatgpt-wp="on"]:not(#cwp-never) body,
+html[data-chatgpt-wp="on"]:not(#cwp-never) #root,
+html[data-chatgpt-wp="on"]:not(#cwp-never) [data-app-shell-frame],
+html[data-chatgpt-wp="on"]:not(#cwp-never) main.bg-surface,
+html[data-chatgpt-wp="on"]:not(#cwp-never) main.bg-surface > .pointer-events-none,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .startup-loader {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) #root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Main surfaces: fully transparent, crisp wallpaper, no panel outline/radius/divider. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) main[data-app-shell-main-surface],
+html[data-chatgpt-wp="on"]:not(#cwp-never) main.bg-surface,
+html[data-chatgpt-wp="on"]:not(#cwp-never) [data-app-shell-frame] > div,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .absolute.inset-0.bg-surface,
+html[data-chatgpt-wp="on"]:not(#cwp-never) webview.bg-surface {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) main[data-app-shell-main-surface],
+html[data-chatgpt-wp="on"]:not(#cwp-never) main[data-app-shell-main-surface]::before,
+html[data-chatgpt-wp="on"]:not(#cwp-never) main[data-app-shell-main-surface]::after,
+html[data-chatgpt-wp="on"]:not(#cwp-never) [data-app-shell-frame],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [data-app-shell-frame] > div,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .pointer-events-none.invisible.fixed.inset-0,
+html[data-chatgpt-wp="on"]:not(#cwp-never) header.h-toolbar,
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) main[data-app-shell-main-surface],
+html[data-chatgpt-wp="on"]:not(#cwp-never) main.bg-surface {
+  border-radius: 0 !important;
+}
+
+/* Shell backing layer (absolute sibling behind main) paints an opaque rounded panel via ::before. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="backing-"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="backing-"]::before,
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="backing-"]::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Scroll fades and thread footer strips: no white gradient bands over the wallpaper. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="app-shell-content-fade"][class*="bg-[image"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) div[class*="footer-"][class*="shiftWithTranscript"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) div[class*="footer-"][class*="shiftWithTranscript"]::before,
+html[data-chatgpt-wp="on"]:not(#cwp-never) div[class*="footer-"][class*="shiftWithTranscript"]::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Settings page shell: its right-hand container uses Tailwind's `electron:bg-surface`
+   (opaque surface + rounded top-left) instead of main.bg-surface; clear it, drop the
+   rounded corner and the hairline divider so the wallpaper shows through the main area. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="electron:bg-surface"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="electron:bg-surface"]::before,
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="electron:bg-surface"]::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) main[class*="border-l-hairline"] {
+  border-left-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Settings content column: a frosted card over the clear wallpaper keeps rows legible. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="group/settings"] {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-card)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+  border-radius: 20px !important;
+  padding: 20px 24px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 12px 36px rgba(18, 22, 20, 0.16) !important;
+}
+/* Sticky tab strip inside settings paints a surface-to-transparent gradient below itself; drop it. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="group/settings"] .sticky::after {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+/* Grouped info panels (e.g. usage limits) use an opaque fill; make them frosted chips. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="group/settings"] [class*="rounded-2xl"][class*="ring-border-subtle"] {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-chip)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Secondary pages (Plugins, Library, ...) sticky page header shell: its ::before paints
+   an opaque surface sheet with rounded corners; clear it and its backdrop. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="shell-"][class*="productTopInset-"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="shell-"][class*="productTopInset-"]::before,
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="shell-"][class*="productTopInset-"]::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Embedded messaging panes (Dot): transparent panes, frosted message bubbles and chips. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) .messaging-root,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .messaging-embedded,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .thread-pane,
+html[data-chatgpt-wp="on"]:not(#cwp-never) main.thread-pane {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) .message-bubble {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-card)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4px 14px rgba(18, 22, 20, 0.08) !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) .working-indicator {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-chip)) !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+}
+/* Toolbar capsules (e.g. Dot status/controls): gradient ::before becomes a glass chip. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="capsule-"] {
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="capsule-"]::before {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-chip)) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Composer model / mode pills: frosted chip instead of opaque white capsule. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="composer-layout-surface-background"] {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-chip)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24) !important;
+}
+
+/* Top application menu bar: transparent, no rule. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) header.h-toolbar,
+html[data-chatgpt-wp="on"]:not(#cwp-never) header.h-toolbar > * {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Left sidebar: frosted glass background. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-sidebar)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
+  backdrop-filter: blur(22px) saturate(1.35) !important;
+  border-radius: 0 !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel nav,
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel nav > div,
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel [role="navigation"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Sidebar active / hovered items as frosted chips instead of flat gray fills. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel .sidebar-item[aria-current="page"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel .sidebar-item[aria-current="true"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) aside.app-shell-left-panel .sidebar-item:hover {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-glass)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
+  backdrop-filter: blur(16px) saturate(1.35) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 2px 10px rgba(18, 22, 20, 0.08) !important;
+}
+
+/* Surface utility tokens used by cards, bubbles, chips and code blocks. */
+html[data-chatgpt-wp="on"]:not(#cwp-never) .bg-surface-elevated,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .bg-surface-card,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .bg-surface-secondary,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .bg-surface-tertiary {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-card)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) .bg-surface,
+html[data-chatgpt-wp="on"]:not(#cwp-never) .bg-surface-canvas {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ---------------- composer ---------------- */
+
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="ComposerLayoutRoot"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="bg-background-composer-action-bar"] {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-chip)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  border-color: transparent !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="ComposerLayoutBody"] {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-input)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.5) !important;
+  backdrop-filter: blur(24px) saturate(1.5) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 12px 36px rgba(18, 22, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="ComposerSurface"] {
+  background-image: none !important;
+}
+
+/* ---------------- messages, inline code, code blocks ---------------- */
+
+html[data-chatgpt-wp="on"]:not(#cwp-never) .bg-user-message {
+  background-color: rgba(30, 76, 145, 0.78) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
+  backdrop-filter: blur(16px) saturate(1.35) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 6px 18px rgba(18, 22, 20, 0.14) !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="InlineCode-"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [data-markdown-copy="inline-code"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="composer"] code:not(pre code) {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-chip)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-chip-blur)) saturate(1.25) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="CodeBlock-"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="UnwrappedCodeBlock"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="CodeBlockPlaceholder"] {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), var(--chatgpt-wp-card)) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+  backdrop-filter: blur(var(--chatgpt-wp-card-blur)) saturate(1.25) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="CodeBlock-"] pre,
+html[data-chatgpt-wp="on"]:not(#cwp-never) [class*="UnwrappedCodeBlock"] pre,
+html[data-chatgpt-wp="on"]:not(#cwp-never) pre code {
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ---------------- dialogs, popovers, menus ---------------- */
+
+html[data-chatgpt-wp="on"]:not(#cwp-never) [role="menu"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [role="listbox"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [role="dialog"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [role="alertdialog"],
+html[data-chatgpt-wp="on"]:not(#cwp-never) [role="tooltip"] {
+  background-color: rgba(var(--chatgpt-wp-surface-rgb), 0.94) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3) !important;
+  backdrop-filter: blur(18px) saturate(1.3) !important;
+}
