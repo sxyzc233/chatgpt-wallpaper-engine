@@ -83,6 +83,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File chatgpt-host\reapply-wallpap
 
 脚本会结束现有 `ChatGPT.exe` / `chatgpt-desktop.exe` 进程树并通过壁纸启动器重新拉起，随后等待注入器附加。注意：重启有概率丢失 ChatGPT 窗口里未发送的输入草稿，建议先保存。
 
+## 一键重置并启动 GPT（start-gpt-wallpaper）
+
+每次想直接用壁纸模式打开 ChatGPT（尤其是重启 Windows 后 GPT 被系统 / AppX 入口拉起、壁纸没生效时），双击桌面 / 开始菜单快捷方式 **「GPT 壁纸一键启动」**，或直接运行：
+
+```
+chatgpt-host\start-gpt-wallpaper.cmd
+```
+
+它会按顺序：确保共享宿主（24510）健康 → 重启注入器（24620）→ 重新包装 / 修复 ChatGPT 快捷方式 → 关闭所有正在运行的 ChatGPT（含托盘与子进程）→ 通过壁纸启动器带 `--remote-debugging-port=24610` 重新启动 ChatGPT → 等待注入器附加成功并打印 `status:`。即使 ChatGPT 当前没运行也会直接启动。与 `reapply-wallpaper.cmd` 的区别：`reapply` 只检查、不强制重启也不负责拉起未运行的 ChatGPT；本脚本每次都会完整重置并启动，代价是会关闭当前 ChatGPT（未发送的输入草稿可能丢失）。失败时窗口会暂停并提示查看 `%APPDATA%\qoder-wallpaper-engine\chatgpt-host.log` 与 `launcher.log`。
+
 ## 结构
 
 ```
@@ -97,6 +107,8 @@ chatgpt-host/
 ├── restore-shortcuts.ps1         # 从 .chatgpt-wallpaper.bak 还原快捷方式（同时移除面板快捷方式）
 ├── reapply-wallpaper.ps1         # 更新后一键重新应用：服务/快捷方式/注入检查，可选 -RestartChatGPT
 ├── reapply-wallpaper.cmd         # 双击入口（调用上面的 ps1，结束后 pause）
+├── start-gpt-wallpaper.ps1       # 一键重置并启动 GPT：重启注入器 + 重包装快捷方式 + 重启 ChatGPT + 等待附加
+├── start-gpt-wallpaper.cmd       # 双击入口（快捷方式「GPT 壁纸一键启动」指向它；失败时 pause）
 ├── README.md                     # 本文件：使用、配置、排障
 └── WORKGUIDE.md                  # 详细工作指导留档
 ```
